@@ -13,6 +13,7 @@ pd.set_option("display.width", None)
 plt.rcParams["font.family"] = "Malgun Gothic"
 plt.rcParams["axes.unicode_minus"] = False
 
+# 데이터 불러오기
 data = fetch_california_housing()
 x = data.data
 y = data.target
@@ -20,6 +21,7 @@ y = data.target
 df = pd.DataFrame(x, columns=data.feature_names)
 df["Price"] = y
 
+# 데이터 저장
 df.to_csv("california_housing.csv", index=False)
 
 # 데이터 정보 확인
@@ -32,6 +34,7 @@ print(df.shape)
 print("\ndescribe")
 print(df.describe())
 
+print("\nNAN")
 print(df.isna().sum())
 
 # 데이터 탐색
@@ -53,9 +56,9 @@ X_train_scaled = scaler.fit_transform(X_train)
 X_test_scaled = scaler.transform(X_test)
 
 m = LinearRegression()
-m.fit(X_train, y_train)
+m.fit(X_train_scaled, y_train)
 
-y_pred = m.predict(X_test)
+y_pred = m.predict(X_test_scaled)
 
 mae = mean_absolute_error(y_test, y_pred)
 rmse = np.sqrt(mean_squared_error(y_test, y_pred))
