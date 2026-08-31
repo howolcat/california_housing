@@ -42,13 +42,12 @@ print("\nCORR\n",cor)
 
 
 # 데이터 전처리
+# 캘리포니아 사회복지부 시스템상 최대 가족원수 15명 제한...? 침실 1 = 최대3명
 df = df[
     (df["AveRooms"] < 15) &
     (df["AveBedrms"] < 5) &
-    (df["AveOccup"] < 10)
+    (df["AveOccup"] < 15)
 ]
-
-print("제거 후 shape", df.shape)
 
 
 # 데이터 탐색
