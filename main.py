@@ -40,6 +40,17 @@ print(df.isna().sum())
 cor = df.corr()
 print("\nCORR\n",cor)
 
+
+# 데이터 전처리
+df = df[
+    (df["AveRooms"] < 15) &
+    (df["AveBedrms"] < 5) &
+    (df["AveOccup"] < 10)
+]
+
+print("제거 후 shape", df.shape)
+
+
 # 데이터 탐색
 plt.figure(figsize=(10, 10))
 sns.histplot(df.Price, bins=50)
