@@ -37,6 +37,9 @@ print(df.describe())
 print("\nNAN")
 print(df.isna().sum())
 
+cor = df.corr()
+print("\nCORR\n",cor)
+
 # 데이터 탐색
 plt.figure(figsize=(10, 10))
 sns.histplot(df.Price, bins=50)
@@ -54,18 +57,19 @@ X_train, X_test, y_train, y_test = train_test_split(
 scaler = StandardScaler()
 X_train_scaled = scaler.fit_transform(X_train)
 X_test_scaled = scaler.transform(X_test)
-
+# 모델생성 및 학습
 m = LinearRegression()
 m.fit(X_train_scaled, y_train)
 
 y_pred = m.predict(X_test_scaled)
 
+# 결과
 mae = mean_absolute_error(y_test, y_pred)
 rmse = np.sqrt(mean_squared_error(y_test, y_pred))
 r2 = r2_score(y_test, y_pred)
 
 
-print("평가 결과")
+print("\n평가 결과")
 print("MAE" , mae)
 print("RMSE", rmse)
 print("R2", r2)
