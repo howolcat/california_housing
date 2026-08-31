@@ -6,17 +6,19 @@ from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LinearRegression
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 import seaborn as sns
+from sklearn.preprocessing import StandardScaler
+
 pd.set_option("display.max_columns", None)
 pd.set_option("display.width", None)
-
-
 plt.rcParams["font.family"] = "Malgun Gothic"
 plt.rcParams["axes.unicode_minus"] = False
 
-housing = fetch_california_housing()
+data = fetch_california_housing()
+x = data.data
+y = data.target
 
-df = pd.DataFrame(housing.data, columns=housing.feature_names)
-df["Price"] = housing.target
+df = pd.DataFrame(x, columns=data.feature_names)
+df["Price"] = y
 
 df.to_csv("california_housing.csv", index=False)
 
@@ -45,6 +47,10 @@ y = df["Price"]
 X_train, X_test, y_train, y_test = train_test_split(
     X, y, test_size=0.2, random_state=42
 )
+#  StandardScaler 적용
+scaler = StandardScaler()
+X_train_scaled = scaler.fit_transform(X_train)
+X_test_scaled = scaler.transform(X_test)
 
 m = LinearRegression()
 m.fit(X_train, y_train)
@@ -55,9 +61,11 @@ mae = mean_absolute_error(y_test, y_pred)
 rmse = np.sqrt(mean_squared_error(y_test, y_pred))
 r2 = r2_score(y_test, y_pred)
 
-print("mae" , mae)
-print("rmse", rmse)
-print("r2", r2)
+
+print("평과 결과")
+print("MAE" , mae)
+print("RMSE", rmse)
+print("R2", r2)
 
 
 
